@@ -1,6 +1,6 @@
 const lottoNumbersContainer = document.querySelector('.lotto-numbers');
 const generateBtn = document.getElementById('generate');
-const bgSelect = document.getElementById('bg-select');
+const themeToggle = document.getElementById('theme-toggle');
 
 function generateNumbers() {
     const numbers = new Set();
@@ -24,21 +24,26 @@ function handleGenerate() {
     displayNumbers(numbers);
 }
 
-function changeBackground(theme) {
-    document.body.className = theme === 'default' ? '' : theme;
-    localStorage.setItem('lotto-bg', theme);
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeButton(newTheme);
 }
 
-bgSelect.addEventListener('change', (e) => {
-    changeBackground(e.target.value);
-});
+function updateThemeButton(theme) {
+    themeToggle.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+}
 
+themeToggle.addEventListener('click', toggleTheme);
 generateBtn.addEventListener('click', handleGenerate);
 
-// Initialize background
-const savedBg = localStorage.getItem('lotto-bg') || 'default';
-bgSelect.value = savedBg;
-changeBackground(savedBg);
+// Initialize theme
+const savedTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+updateThemeButton(savedTheme);
 
 // Initial generation
 handleGenerate();
